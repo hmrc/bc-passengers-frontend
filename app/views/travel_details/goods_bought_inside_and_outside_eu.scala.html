@@ -31,10 +31,6 @@
 
 @isVapingOn = @{ appConfig.isVapingJourneyEnabled }
 
-@msgKey(key: String) = @{
-    s"$key.still-or-sparkling"
-}
-
 @headingKey = @{ if(isVapingOn) "heading.goods_brought_into_gb.still-or-sparkling" else "heading.goods_brought_into_gb" }
 
 @introKey = @{
@@ -66,16 +62,16 @@
             }
         }
 
-        @h2(messages(msgKey("text.alcohol_allowance")))
-        @p{@messages(msgKey("text.you_can_bring_in"))}
+        @h2(messages("text.alcohol_allowance.still-or-sparkling"))
+        @p{@messages("text.you_can_bring_in.still-or-sparkling")}
 
         <ul class="govuk-list govuk-list--bullet">
-            <li>@messages(msgKey("text.gb.allowance.alc_1"))</li>
-            <li>@messages(msgKey("text.gb.allowance.alc_2"))</li>
-            <li>@messages(msgKey("text.gb.allowance.alc_3"))</li>
+            <li>@messages("text.gb.allowance.alc_1.still-or-sparkling")</li>
+            <li>@messages("text.gb.allowance.alc_2.still-or-sparkling")</li>
+            <li>@messages("text.gb.allowance.alc_3.still-or-sparkling")</li>
         </ul>
 
-        @p{@messages(msgKey("text.gb.allowance.msg_1"))}
+        @p{@messages("text.gb.allowance.msg_1.still-or-sparkling")}
 
         @if(isVapingOn) {
             <h3 class="govuk-heading-s">@messages("text.gb.allowance.over_heading.still-or-sparkling")</h3>
@@ -88,7 +84,7 @@
             }
         }
 
-        @h2(messages(msgKey("text.tobacco_allowance")))
+        @h2(messages("text.tobacco_allowance.still-or-sparkling"))
         @p{@messages("text.you_can_bring_in.still-or-sparkling")}
 
         <ul class="govuk-list govuk-list--bullet">
@@ -99,7 +95,7 @@
             <li>@messages("text.allowance.tob_5")</li>
         </ul>
 
-        @p{@messages(msgKey("text.allowance.msg_4"))}
+        @p{@messages("text.allowance.msg_4.still-or-sparkling")}
 
         @if(isVapingOn) {
             <h3 class="govuk-heading-s">@messages("text.gb.allowance.over_heading.still-or-sparkling")</h3>
@@ -121,7 +117,7 @@
             @p{@messages("text.allowance.vaping_products_for_example")}
         }
 
-        @h2(messages(msgKey("text.other_goods_allowance")))
+        @h2(messages("text.other_goods_allowance.still-or-sparkling"))
 
         @if(isVapingOn) {
             @p{@messages("text.allowance.otg_1.still-or-sparkling")}
