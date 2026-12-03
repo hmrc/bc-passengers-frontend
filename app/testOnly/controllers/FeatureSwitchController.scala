@@ -17,20 +17,12 @@
 package testOnly.controllers
 
 import config.AppConfig
-import play.api.libs.json.Json
-import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
+import play.api.mvc.MessagesControllerComponents
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import play.api.libs.json.Json
 
 import javax.inject.Inject
 
 class FeatureSwitchController @Inject() (
   mcc: MessagesControllerComponents
 )(implicit appConfig: AppConfig)
-    extends FrontendController(mcc) {
-
-  def featureSwitchVaping: Action[AnyContent] = Action {
-    Ok(Json.toJson(appConfig.isVapingJourneyEnabled))
-  }
-
-}
+    extends FrontendController(mcc) {}

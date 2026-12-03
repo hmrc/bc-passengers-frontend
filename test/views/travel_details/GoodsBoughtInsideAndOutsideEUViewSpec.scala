@@ -20,17 +20,16 @@ import models.BringingOverAllowanceDto
 import models.BringingOverAllowanceDto.form
 import play.api.data.Form
 import play.twirl.api.HtmlFormat
-import util.VapingProductsFeature
 import views.BaseViewSpec
 import views.html.travel_details.goods_bought_inside_and_outside_eu
 
-class GoodsBoughtInsideAndOutsideEUViewSpec extends BaseViewSpec with VapingProductsFeature {
+class GoodsBoughtInsideAndOutsideEUViewSpec extends BaseViewSpec {
 
   private val validForm: Form[BringingOverAllowanceDto] = form.bind(Map("bringingOverAllowance" -> "true"))
 
-  private def viewWith(vaping: Boolean): HtmlFormat.Appendable =
+  private def viewWith(): HtmlFormat.Appendable =
     injected[goods_bought_inside_and_outside_eu]
-      .apply(validForm, None)(request, messages, appConfigWith(vapingProductsFeatureKey -> vaping))
+      .apply(validForm, None)(request, messages, appConfig)
 
   val viewViaApply: HtmlFormat.Appendable = injected[goods_bought_inside_and_outside_eu].apply(
     form = validForm,
@@ -52,7 +51,7 @@ class GoodsBoughtInsideAndOutsideEUViewSpec extends BaseViewSpec with VapingProd
 
   "GoodsBoughtInsideAndOutsideEUView with the vaping toggle ON" should {
 
-    lazy val view = viewWith(vaping = true)
+    lazy val view = viewWith()
     lazy val body = view.body
 
     "show the still-or-sparkling title header" in {
@@ -99,43 +98,4 @@ class GoodsBoughtInsideAndOutsideEUViewSpec extends BaseViewSpec with VapingProd
     }
   }
 
-  "GoodsBoughtInsideAndOutsideEUView with the vaping toggle OFF" should {
-
-    lazy val view = viewWith(vaping = false)
-    lazy val body = view.body
-
-    "show the original title header" in {
-      document(view).select("h1").text shouldBe messages("heading.goods_brought_into_gb")
-    }
-
-    "show the original intro" in {
-      body should include(messages("text.gb.allowance"))
-    }
-
-    "not show the under-17 inset at all" in {
-      body should not include messages("text.gb.allowance.under_17.still-or-sparkling")
-      body should not include messages("text.gb.allowance.under_17.still-or-sparkling_vp")
-    }
-
-    "show the original 'over allowance' text for alcohol and tobacco" in {
-      body should include(messages("text.gb.allowance.msg_2"))
-      body should include(messages("text.ni.allowance.msg_3"))
-      body should include(messages("text.allowance.msg_5"))
-      body should include(messages("text.allowance.msg_6"))
-    }
-
-    "not show the vaping products allowance section" in {
-      body should not include messages("text.vaping_products_allowance")
-    }
-
-    "show the original plain other-goods bullet, not the restructured block" in {
-      body should include(messages("text.allowance.otg_1"))
-      body should include(messages("text.allowance.msg_7"))
-      body should not include messages("text.allowance.other_goods_value_intro.still-or-sparkling")
-    }
-
-    "keep the Yes/No buttons inline" in {
-      body should include("govuk-radios--inline")
-    }
-  }
 }

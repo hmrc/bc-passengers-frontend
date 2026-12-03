@@ -39,20 +39,9 @@ class BringingOverAllowanceDtoSpec extends BaseSpec {
       errors shouldBe empty
     }
 
-    "return error with empty data isVapingJourneyEnabled toggle is off" in {
-      val validatedForm: Form[BringingOverAllowanceDto] = form.bind(
-        Map(
-          "bringingOverAllowance" -> ""
-        )
-      )
-      val errors: Seq[FormError]                        = validatedForm.errors
+    "return error with empty data" in {
 
-      errors shouldBe List(FormError("bringingOverAllowance", List("error.bringing_over_allowance")))
-    }
-
-    "return error with empty data isVapingJourneyEnabled toggle is on" in {
-      when(mockAppConfig.isVapingJourneyEnabled).thenReturn(true)
-      val validatedForm: Form[BringingOverAllowanceDto] = formForJourney(mockAppConfig.isVapingJourneyEnabled).bind(
+      val validatedForm: Form[BringingOverAllowanceDto] = formForJourney().bind(
         Map(
           "bringingOverAllowance" -> ""
         )

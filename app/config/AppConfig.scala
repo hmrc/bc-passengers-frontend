@@ -35,9 +35,6 @@ class AppConfig @Inject() (val runModeConfiguration: Configuration, servicesConf
   lazy val isVatResJourneyEnabled: Boolean       = runModeConfiguration.get[Boolean]("features.vat-res")
   lazy val isIrishBorderQuestionEnabled: Boolean = runModeConfiguration.get[Boolean]("features.ireland")
   lazy val isAmendmentsEnabled: Boolean          = runModeConfiguration.get[Boolean]("features.amendments")
-  val features: config.features.Features         = new config.features.Features(runModeConfiguration)
-
-  def isVapingJourneyEnabled: Boolean = features.vapingProductsEnabled()
 
   lazy val timeout: Int        = servicesConfig.getInt("timeout.timeout")
   lazy val countdown: Int      = servicesConfig.getInt("timeout.countdown")

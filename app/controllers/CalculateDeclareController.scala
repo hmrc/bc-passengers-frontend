@@ -22,7 +22,7 @@ import controllers.enforce.{DashboardAction, DeclareAction, PublicAction, UserIn
 import controllers.ControllerHelpers
 import models.PreUserInformation.getBasicUserInfo
 import models.*
-import play.api.data.{Form, FormError}
+import play.api.data.Form
 
 import java.time.LocalDateTime
 import play.api.i18n.{I18nSupport, MessagesApi}
