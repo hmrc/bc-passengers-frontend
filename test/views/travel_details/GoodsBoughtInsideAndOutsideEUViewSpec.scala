@@ -49,7 +49,7 @@ class GoodsBoughtInsideAndOutsideEUViewSpec extends BaseViewSpec {
     None
   )(request, messages, appConfig)
 
-  "GoodsBoughtInsideAndOutsideEUView with the vaping toggle ON" should {
+  "GoodsBoughtInsideAndOutsideEUView" should {
 
     lazy val view = viewWith()
     lazy val body = view.body
