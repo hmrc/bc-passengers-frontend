@@ -18,11 +18,10 @@ package views.purchased_products
 
 import models.*
 import play.twirl.api.HtmlFormat
-import util.VapingProductsFeature
 import views.BaseViewSpec
 import views.html.purchased_products.check_your_goods_answers
 
-class GoodsCheckYourAnswersViewSpec extends BaseViewSpec with VapingProductsFeature {
+class GoodsCheckYourAnswersViewSpec extends BaseViewSpec {
 
   private val country        = Country("FR", "title.france", "FR", isEu = true, isCountry = true, Nil)
   private val item           = PurchasedProductInstance(

@@ -230,12 +230,7 @@ class DashboardControllerSpec extends BaseSpec {
       val content: String = contentAsString(result)
       val doc: Document   = Jsoup.parse(content)
 
-      if (appConfig.isVapingJourneyEnabled) {
-        doc.getElementsByTag("h1").text() shouldBe "You have added 3 items"
-      } else {
-        doc.getElementsByTag("h1").text() shouldBe "You have added 3 items"
-      }
-
+      doc.getElementsByTag("h1").text()             shouldBe "You have added 3 items"
       doc.getElementsByClass("govuk-button").text() shouldBe "Save and continue"
     }
 
@@ -367,12 +362,7 @@ class DashboardControllerSpec extends BaseSpec {
       val content: String = contentAsString(result)
       val doc: Document   = Jsoup.parse(content)
 
-      if (appConfig.isVapingJourneyEnabled) {
-        doc.getElementsByTag("h1").text() shouldBe "You have added 3 items"
-      } else {
-        doc.getElementsByTag("h1").text() shouldBe "You have added 3 items"
-      }
-
+      doc.getElementsByTag("h1").text()             shouldBe "You have added 3 items"
       doc.getElementsByClass("govuk-button").text() shouldBe "Save and continue"
     }
 

@@ -63,26 +63,13 @@
                 @Html(messages(headingKey))
             </h1>
         </legend>
-        @if(!appConfig.isVapingJourneyEnabled){
-            <div id="select-products-hint" class="govuk-hint">
-                @messages("label.select_all_that_apply")
-            </div>
-        }
-        @if(appConfig.isVapingJourneyEnabled){
-            @radios(
-                field = selectProductsForm("tokens"),
-                items = radioOptionsForSelectProducts(items, selectProductsForm("tokens").value),
-                name = "tokens",
-                path = Some(path)
-            )
-        } else {
-            @radios(
-                field = selectProductsForm("tokens"),
-                items = radioOptions(items, selectProductsForm("tokens").value),
-                name = "tokens",
-                path = Some(path)
-            )
-        }
+
+        @radios(
+            field = selectProductsForm("tokens"),
+            items = radioOptionsForSelectProducts(items, selectProductsForm("tokens").value),
+            name = "tokens",
+            path = Some(path)
+        )
 
     </fieldset>
 

@@ -89,17 +89,12 @@ class GoodsCheckYourAnswersController @Inject() (
   private def isNonEuArrivingNI(journeyData: JourneyData): Boolean =
     journeyData.euCountryCheck.contains("nonEuOnly") && journeyData.arrivingNICheck.contains(true)
 
-  private def isVapingToggleEnabled(journeyData: JourneyData): Boolean = {
-    val isNIJourney = journeyData.arrivingNICheck.contains(true)
-    appConfig.isVapingJourneyEnabled && isNIJourney
-  }
-
   def submit(path: ProductPath, iid: String): Action[AnyContent] = dashboardAction { implicit context =>
     implicit val request: Request[AnyContent] = context.request
 
     if (isNonEuArrivingNI(context.getJourneyData) && path.toMessageKey.contains("alcohol")) {
       Future.successful(Redirect(routes.SelectProductController.nextStep()))
-    } else if (appConfig.isVapingJourneyEnabled) {
+    } else {
       val journeyData = context.getJourneyData
       val item        = journeyData.getPurchasedProductInstance(iid).filter(_.path == path)
       val product     = productTreeService.productTree.getDescendant(path).collect { case leaf: ProductTreeLeaf => leaf }
@@ -180,73 +175,6 @@ class GoodsCheckYourAnswersController @Inject() (
             implicit val headerCarrier: HeaderCarrier = hc(context.request)
             cache.store(journeyData.removePurchasedProductInstance(iid)).map { _ =>
               Redirect(routes.LimitExceedController.onPageLoadAddNIJourneyVapingVolume(path))
-                .removingFromSession(s"user-amount-input-${productTreeLeaf.token}")
-                .addingToSession(
-                  s"user-amount-input-${productTreeLeaf.token}" ->
-                    purchasedItem.weightOrVolume.getOrElse(BigDecimal(0)).toString
-                )
-            }
-          }
-        case _                                                                                               =>
-          Future.successful(Redirect(routes.SelectProductController.nextStep()))
-      }
-    } else {
-      val journeyData = context.getJourneyData
-      val item        = journeyData.getPurchasedProductInstance(iid).filter(_.path == path)
-      val product     = productTreeService.productTree.getDescendant(path).collect { case leaf: ProductTreeLeaf => leaf }
-
-      (item, product) match {
-        case (Some(purchasedItem), Some(productTreeLeaf)) if productTreeLeaf.templateId == "alcohol"         =>
-          val totalVolumeForAlcohol =
-            alcoholAndTobaccoCalculationService.alcoholAddHelper(
-              journeyData,
-              BigDecimal(0),
-              productTreeLeaf.token,
-              isNonEuArrivingNI(context.getJourneyData)
-            )
-          if (
-            alcoholVolumeConstraint(
-              journeyData,
-              totalVolumeForAlcohol,
-              productTreeLeaf.token,
-              isNonEuArrivingNI(context.getJourneyData)
-            )
-          )
-            Future.successful(Redirect(routes.SelectProductController.nextStep()))
-          else {
-            implicit val headerCarrier: HeaderCarrier = hc(context.request)
-            val isEdit                                = journeyData.workingInstance.exists(_.cost.isDefined)
-            val updatedJourneyData                    =
-              if (isEdit) journeyData.revertPurchasedProductInstance()
-              else journeyData.removePurchasedProductInstance(iid)
-            val limitExceedCall                       =
-              if (isEdit) routes.LimitExceedController.onPageLoadEditAlcoholVolume(path, iid)
-              else routes.LimitExceedController.onPageLoadAddJourneyAlcoholVolume(path)
-            cache.store(updatedJourneyData).map { _ =>
-              Redirect(limitExceedCall)
-                .removingFromSession(s"user-amount-input-${productTreeLeaf.token}")
-                .addingToSession(
-                  s"user-amount-input-${productTreeLeaf.token}" ->
-                    purchasedItem.weightOrVolume.getOrElse(BigDecimal(0)).toString
-                )
-            }
-          }
-        case (Some(purchasedItem), Some(productTreeLeaf)) if productTreeLeaf.templateId == "vaping-products" =>
-          val totalVolumeForVape =
-            vapingProductsCalculationService
-              .vapeAddHelper(journeyData, BigDecimal(0), productTreeLeaf.token)
-          if (
-            vapeVolumeConstraint(
-              journeyData,
-              totalVolumeForVape,
-              productTreeLeaf.token
-            )
-          )
-            Future.successful(Redirect(routes.SelectProductController.nextStep()))
-          else {
-            implicit val headerCarrier: HeaderCarrier = hc(context.request)
-            cache.store(journeyData.removePurchasedProductInstance(iid)).map { _ =>
-              Redirect(routes.LimitExceedController.onPageLoadAddJourneyVapingVolume(path))
                 .removingFromSession(s"user-amount-input-${productTreeLeaf.token}")
                 .addingToSession(
                   s"user-amount-input-${productTreeLeaf.token}" ->

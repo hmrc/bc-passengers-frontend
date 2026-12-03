@@ -321,11 +321,8 @@ class DashboardViewSpec extends BaseViewSpec {
     "show each item in a summary list with contextual edit and remove actions for a non-EU, NI journey" in {
       val doc = document(dashboardWith(appConfig, isNonEuArrivingNI = true))
 
-      if (appConfig.isVapingJourneyEnabled) {
-        doc.select("dl.goods-summary-list").size() shouldBe 4
-      } else {
-        doc.select("dl.goods-summary-list").size() shouldBe 3
-      }
+      doc.select("dl.goods-summary-list").size() shouldBe 4
+
       doc.select("a.govuk-button[href*=add-an-item]").isEmpty  shouldBe true
       doc.select(".goods-summary-list__header").first().text() shouldBe "Item Price Actions"
       doc
