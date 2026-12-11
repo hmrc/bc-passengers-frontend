@@ -408,7 +408,8 @@ class CalculateDeclareController @Inject() (
   }
 
   def processJourneyDetails: Action[AnyContent] = dashboardAction { implicit context =>
-    val initialForm                 = YourJourneyDetailsDto.form(receiptDateTime)
+    val initialForm                 =
+      YourJourneyDetailsDto.form(receiptDateTime, context.getJourneyData.arrivingNICheck.contains(true))
     val boundForm                   = initialForm.bindFromRequest()
     val rawMonthOpt: Option[String] =
       boundForm.data.get("dateTimeOfArrival.dateOfArrival.month").filter(_.nonEmpty)
