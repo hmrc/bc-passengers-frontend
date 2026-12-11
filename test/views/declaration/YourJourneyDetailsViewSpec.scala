@@ -272,5 +272,41 @@ class YourJourneyDetailsViewSpec extends BaseViewSpec {
         hour.className              should include("govuk-input--error")
       }
     }
+
+    "arriving in Northern Ireland with an empty place of arrival" should {
+      val emptyNIForm: Form[YourJourneyDetailsDto] = YourJourneyDetailsDto
+        .form(declarationTime, arrivingNI = true)
+        .bind(
+          Map(
+            "placeOfArrival.selectPlaceOfArrival"    -> "",
+            "placeOfArrival.enterPlaceOfArrival"     -> "",
+            "dateTimeOfArrival.dateOfArrival.day"    -> "",
+            "dateTimeOfArrival.dateOfArrival.month"  -> "",
+            "dateTimeOfArrival.dateOfArrival.year"   -> "",
+            "dateTimeOfArrival.timeOfArrival.hour"   -> "",
+            "dateTimeOfArrival.timeOfArrival.minute" -> ""
+          )
+        )
+
+      val niView: HtmlFormat.Appendable = injected[journey_details].apply(
+        form = emptyNIForm,
+        portsOfArrival = portsOfArrival,
+        arrivingNICheck = Some(true),
+        backLink = None
+      )(
+        request = request,
+        messages = messages,
+        appConfig = appConfig
+      )
+
+      "show the Northern Ireland place of arrival error message" in {
+        val doc = document(niView)
+
+        messages("error.required.place_of_arrival_ni") shouldBe "Enter your place of arrival in Northern Ireland"
+        getErrorsInSummary(doc).head                   shouldBe (
+          "#placeOfArrival.selectPlaceOfArrival" -> messages("error.required.place_of_arrival_ni")
+        )
+      }
+    }
   }
 }

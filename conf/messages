@@ -896,6 +896,7 @@ error.max-length.driving_licence = Driving number must be 40 characters or less
 error.max-length.passport_number = Passport number must be 40 characters or less
 error.max-length.euId = EU ID card number must be 40 characters or less
 error.required.place_of_arrival = Enter your place of arrival in the UK
+error.required.place_of_arrival_ni = Enter your place of arrival in Northern Ireland
 error.max-length.place_of_arrival = Place of arrival must be 40 characters or less
 error.date.enter_a_date = Enter your date of arrival
 error.date.day_blank = Your date of arrival must include a day
