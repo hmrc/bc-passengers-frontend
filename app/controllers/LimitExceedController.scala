@@ -22,7 +22,7 @@ import controllers.enforce.LimitExceedAction
 import models.*
 import play.api.Logger
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
-import services.{AlcoholAndTobaccoCalculationService, CalculatorService, ProductTreeService, VapingProductsCalculationService}
+import services.{AlcoholAndTobaccoCalculationService, CalculatorService, OtherGoodsNICalculationService, ProductTreeService, VapingProductsCalculationService}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.{FormatsAndConversions, InstanceDecider, ProductDetector}
 import views.html.purchased_products.{limit_exceed_add, limit_exceed_edit}
@@ -34,6 +34,7 @@ class LimitExceedController @Inject() (
   val cache: Cache,
   alcoholAndTobaccoCalculationService: AlcoholAndTobaccoCalculationService,
   vapingProductsCalculationService: VapingProductsCalculationService,
+  otherGoodsNICalculationService: OtherGoodsNICalculationService,
   val productTreeService: ProductTreeService,
   val calculatorService: CalculatorService,
   limitExceedAction: LimitExceedAction,
@@ -221,7 +222,7 @@ class LimitExceedController @Inject() (
         val userInputBigDecimalFormatted    = userInputBigDecimal.formatDecimalPlaces(3)
 
         val totalAccPreviouslyAddedVolume =
-          vapingProductsCalculationService.vapeAddHelper(
+          otherGoodsNICalculationService.vapeNIAddHelper(
             context.getJourneyData,
             BigDecimal(0),
             product.token

@@ -50,7 +50,7 @@
     @h1(messages("limitExceeded.h1"))
 
     @if(labelToken.contains("vape") || labelToken.contains("vaping-products-liquid")){
-        @p{@messages("limitExceeded.p.you_have_entered", userInput)}
+        @p{@messages("limitExceeded.p.you_have_entered", totalAccAmount)}
     }
     @userInputSectionContent
 
@@ -59,7 +59,7 @@
     }
     @if(labelToken.contains("vape") || labelToken.contains("vaping-products-liquid")){
         @panelIndent{
-            @p{@messages("limitExceeded.p.panelIndent", userInput)}
+            @p{@messages("limitExceeded.p.panelIndent", totalAccAmount)}
         }
     } else {
         <p class="govuk-body">
