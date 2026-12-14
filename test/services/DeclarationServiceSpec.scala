@@ -1063,6 +1063,100 @@ class DeclarationServiceSpec extends BaseSpec with ScalaFutures {
         )
       }
 
+      "valueCurrencyName" should {
+
+        def currencyNamesFor(service: DeclarationService, currency: Currency): Map[String, Seq[String]] = {
+          val calculation = Calculation("0.00", "0.00", "0.00", "0.00")
+
+          def item(rateId: String): Item =
+            Item(
+              rateId,
+              "250.10",
+              Some(1),
+              Some(BigDecimal("2.00")),
+              calculation,
+              Metadata(
+                "1 item",
+                "Item description",
+                "300.00",
+                DescriptionLabels("label.Xg_of_X", Nil),
+                currency,
+                Country("CD", "title.democratic_republic_of_the_congo", "CD", isEu = false, isCountry = true, Nil),
+                ExchangeRate("1.2", "2018-10-29"),
+                None
+              ),
+              None,
+              None,
+              None,
+              None,
+              None
+            )
+
+          def bands(rateId: String): List[Band] = List(Band("A", List(item(rateId)), calculation))
+
+          val calculatorResponse: CalculatorResponse = CalculatorResponse(
+            alcohol = Some(Alcohol(bands("ALC/A1/CIDER"), calculation)),
+            tobacco = Some(Tobacco(bands("TOB/A1/CIGRT"), calculation)),
+            vapingProducts = Some(VapingProducts(bands("VAPE/A1/LIQUID"), calculation)),
+            otherGoods = Some(OtherGoods(bands("OGD/CLTHS/ADULT"), calculation)),
+            calculation = calculation,
+            withinFreeAllowance = false,
+            limits = Map.empty,
+            isAnyItemOverAllowance = true
+          )
+
+          val jd: JourneyData =
+            JourneyData(euCountryCheck = Some("nonEuOnly"), arrivingNICheck = Some(false), amendmentCount = Some(0))
+
+          val dm: JsObject = service.buildPartialDeclarationOrAmendmentMessage(
+            userInformation,
+            calculatorResponse,
+            jd,
+            "2018-05-31T12:14:08Z"
+          )
+
+          val requestDetail = dm \ "simpleDeclarationRequest" \ "requestDetail"
+
+          Seq(
+            "declarationAlcohol" -> "declarationItemAlcohol",
+            "declarationTobacco" -> "declarationItemTobacco",
+            "declarationVaping"  -> "declarationItemVaping",
+            "declarationOther"   -> "declarationItemOther"
+          ).map { case (section, itemsKey) =>
+            itemsKey -> (requestDetail \ section \ itemsKey)
+              .as[Seq[JsObject]]
+              .map(declarationItem => (declarationItem \ "valueCurrencyName").as[String])
+          }.toMap
+        }
+
+        "send the full Democratic Republic of Congo francs (CDF) name for every item type" in new CMASetup {
+
+          override def journeyDataInCache: Option[JourneyData] = None
+
+          val names: Map[String, Seq[String]] =
+            currencyNamesFor(
+              declarationService,
+              Currency("CDF", "title.democratic_republic_of_congo_francs_cdf", Some("CDF"), Nil)
+            )
+
+          names.keySet                 should have size 4
+          names.values.flatten.toSet shouldBe Set("Democratic Republic of Congo francs (CDF)")
+        }
+
+        "truncate a currency name longer than 60 characters for every item type" in new CMASetup {
+
+          override def journeyDataInCache: Option[JourneyData] = None
+
+          val longName: String = "A currency name that is far too long to fit in the declaration schema (XXX)"
+
+          val names: Map[String, Seq[String]] =
+            currencyNamesFor(declarationService, Currency("XXX", longName, Some("XXX"), Nil))
+
+          names.keySet                 should have size 4
+          names.values.flatten.toSet shouldBe Set(longName.take(60))
+        }
+      }
+
       "generate the correct payload and set euCountryCheck is nonEuOnly and arrivingNI flag is true" in new CMASetup {
 
         override def journeyDataInCache: Option[JourneyData] = None

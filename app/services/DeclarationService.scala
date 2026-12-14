@@ -56,6 +56,9 @@ class DeclarationService @Inject() (
 
   private val logger = Logger(this.getClass)
 
+  // Must not exceed the valueCurrencyName limit (String60) in bc-passengers-declarations' request schema
+  private val MaxCurrencyNameLength = 60
+
   private def preserveRawMonth(journeyData: JourneyData, preFromUser: PreUserInformation): PreUserInformation = {
     val raw = journeyData.preUserInformation.flatMap(_.arrivalForm.flatMap(_.monthOfArrivalRaw))
     preFromUser.copy(arrivalForm = preFromUser.arrivalForm.map(_.copy(monthOfArrivalRaw = raw)))
@@ -496,7 +499,7 @@ class DeclarationService @Inject() (
                   "weight"               -> item.weightOrVolume.fold[JsValue](JsNull)(x => JsString((x * 1000).toString)),
                   "goodsValue"           -> item.metadata.cost,
                   "valueCurrency"        -> item.metadata.currency.code,
-                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName),
+                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName).take(MaxCurrencyNameLength),
                   "originCountry"        -> item.metadata.country.alphaTwoCode,
                   "originCountryName"    -> messages(item.metadata.country.countryName),
                   "exchangeRate"         -> {
@@ -534,7 +537,7 @@ class DeclarationService @Inject() (
                   "volume"               -> item.weightOrVolume.fold[JsValue](JsNull)(x => JsString(x.toString)),
                   "goodsValue"           -> item.metadata.cost,
                   "valueCurrency"        -> item.metadata.currency.code,
-                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName),
+                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName).take(MaxCurrencyNameLength),
                   "originCountry"        -> item.metadata.country.alphaTwoCode,
                   "originCountryName"    -> messages(item.metadata.country.countryName),
                   "exchangeRate"         -> {
@@ -572,7 +575,7 @@ class DeclarationService @Inject() (
                   "volume"               -> item.weightOrVolume.fold[JsValue](JsNull)(x => JsString(x.toString)),
                   "goodsValue"           -> item.metadata.cost,
                   "valueCurrency"        -> item.metadata.currency.code,
-                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName),
+                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName).take(MaxCurrencyNameLength),
                   "originCountry"        -> item.metadata.country.alphaTwoCode,
                   "originCountryName"    -> messages(item.metadata.country.countryName),
                   "exchangeRate"         -> {
@@ -610,7 +613,7 @@ class DeclarationService @Inject() (
                   "quantity"             -> "1",
                   "goodsValue"           -> item.metadata.cost,
                   "valueCurrency"        -> item.metadata.currency.code,
-                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName),
+                  "valueCurrencyName"    -> messages(item.metadata.currency.displayName).take(MaxCurrencyNameLength),
                   "originCountry"        -> item.metadata.country.alphaTwoCode,
                   "originCountryName"    -> messages(item.metadata.country.countryName),
                   "exchangeRate"         -> {
