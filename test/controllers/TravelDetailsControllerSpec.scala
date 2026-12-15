@@ -367,38 +367,7 @@ class TravelDetailsControllerSpec extends BaseSpec {
     Seq(Some(true), None).foreach(test)
   }
 
-  "calling GET /check-tax-on-goods-you-bring-into-the-uk/goods-brought-into-northern-ireland toggle is off" should {
-    def test(bringingOverAllowance: Option[Boolean]): Unit =
-      s"load the goods bought outside EU page when bringingOverAllowance is $bringingOverAllowance" in new LocalSetup {
-        override lazy val cachedJourneyData: Future[Some[JourneyData]] =
-          Future.successful(
-            Some(
-              JourneyData(
-                prevDeclaration = Some(false),
-                euCountryCheck = Some("nonEuOnly"),
-                arrivingNICheck = Some(true),
-                bringingOverAllowance = bringingOverAllowance
-              )
-            )
-          )
-
-        val response: Future[Result] = route(
-          app,
-          enhancedFakeRequest("GET", "/check-tax-on-goods-you-bring-into-the-uk/goods-brought-into-northern-ireland")
-        ).get
-        status(response) shouldBe OK
-
-        val content: String = contentAsString(response)
-        val doc: Document   = Jsoup.parse(content)
-
-        doc.select("h1").text() shouldBe "Goods brought into Northern Ireland"
-
-      }
-
-    Seq(Some(true), None).foreach(test)
-  }
-
-  "calling GET /check-tax-on-goods-you-bring-into-the-uk/goods-brought-into-northern-ireland toggle is on" should {
+  "calling GET /check-tax-on-goods-you-bring-into-the-uk/goods-brought-into-northern-ireland" should {
 
     def test(bringingOverAllowance: Option[Boolean]): Unit =
       s"load the goods bought outside EU page when bringingOverAllowance is $bringingOverAllowance" in new LocalSetup {
@@ -407,8 +376,6 @@ class TravelDetailsControllerSpec extends BaseSpec {
           .overrides(bind[Cache].toInstance(mockCache))
           .overrides(bind[AppConfig].toInstance(mockAppConfig))
           .build()
-
-        when(mockAppConfig.isVapingJourneyEnabled).thenReturn(true)
 
         when(mockCache.fetch(any())).thenReturn(
           Future.successful(
@@ -530,7 +497,7 @@ class TravelDetailsControllerSpec extends BaseSpec {
         val content: String = contentAsString(response)
         val doc: Document   = Jsoup.parse(content)
 
-        doc.select("h1").text() shouldBe "Goods brought into Great Britain or the Isle of Man"
+        doc.select("h1").text() shouldBe "Bringing goods into Great Britain or the Isle of Man"
       }
 
     Seq(Some(true), None).foreach(test)

@@ -1807,6 +1807,7 @@ limitExceeded.max.limit.chewing-tobacco = 1000 gram o dybaco cetyn neu gnoi
 limitExceeded.max.limit.rolling-tobacco = 1000 gram dybaco rholio
 limitExceeded.max.limit.group.chewing-tobacco = 1000 gram o dybaco rhydd
 limitExceeded.max.limit.group.rolling-tobacco = 1000 gram o dybaco rhydd
+limitExceeded.max.limit.group.vape = 1000 mililitrau o Cynhyrchion fepio
 
 limitExceeded.p1.edit.alcohol.a = Rydych wedi newid {0} {1} o {2} {3}.
 limitExceeded.p1.edit.alcohol.b = i {0} {1} o {2}

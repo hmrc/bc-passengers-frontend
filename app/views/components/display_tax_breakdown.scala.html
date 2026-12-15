@@ -23,8 +23,6 @@
 
 @(calculatorResponseDto: CalculatorResponseDto, appConfig: config.AppConfig, isNonEuArrivingNI: Boolean = false)(implicit messages: Messages)
 
-@isVapingOn = @{ appConfig.isVapingJourneyEnabled }
-
 @h2(messages("label.breakdown_of_tax_and_duty_due"))
 
 <div class="responsive-table-wrapper">
@@ -44,55 +42,35 @@
       </th>
     </tr>
     </thead>
-    @if(isVapingOn) {
-        <tbody class="govuk-table__body">
-        @calculatorResponseDto.items.map { item =>
-          <tr class="govuk-table__row">
-            <td class="govuk-table__cell">
-              <b>
-                  @messages(item.metadata.descriptionLabels.description,
-                  nonEuArrivingNIArgs(item.metadata.descriptionLabels.args, isNonEuArrivingNI).map(messages(_).toLowerCase)*)
-              </b>
-            </td>
-            <td class="govuk-table__cell govuk-table__cell--numeric">
-              &pound;@formatMonetaryValue(item.calculation.customs)
-            </td>
-            <td class="govuk-table__cell govuk-table__cell--numeric">
-              &pound;@formatMonetaryValue(item.calculation.excise)
-            </td>
-            <td class="govuk-table__cell govuk-table__cell--numeric">
-              &pound;@formatMonetaryValue(item.calculation.vat)
-            </td>
-          </tr>
-        }
-        <tr class="govuk-table__row govuk-table__row--total">
-            <th class="govuk-table__header">@messages("label.total")</th>
-            <td class="govuk-table__cell govuk-table__cell--numeric">&pound;@formatMonetaryValue(calculatorResponseDto.calculation.customs)</td>
-            <td class="govuk-table__cell govuk-table__cell--numeric">&pound;@formatMonetaryValue(calculatorResponseDto.calculation.excise)</td>
-            <td class="govuk-table__cell govuk-table__cell--numeric">&pound;@formatMonetaryValue(calculatorResponseDto.calculation.vat)</td>
-        </tr>
-        </tbody>
-    } else{
-      <tbody class="govuk-table__body">
-      @calculatorResponseDto.items.map { item =>
+
+    <tbody class="govuk-table__body">
+    @calculatorResponseDto.items.map { item =>
       <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">
+        <td class="govuk-table__cell">
+          <b>
               @messages(item.metadata.descriptionLabels.description,
               nonEuArrivingNIArgs(item.metadata.descriptionLabels.args, isNonEuArrivingNI).map(messages(_).toLowerCase)*)
-          </th>
-          <td class="govuk-table__cell govuk-table__cell--numeric">
-              &pound;@formatMonetaryValue(item.calculation.customs)
-          </td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">
-              &pound;@formatMonetaryValue(item.calculation.excise)
-          </td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">
-              &pound;@formatMonetaryValue(item.calculation.vat)
-          </td>
+          </b>
+        </td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">
+          &pound;@formatMonetaryValue(item.calculation.customs)
+        </td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">
+          &pound;@formatMonetaryValue(item.calculation.excise)
+        </td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">
+          &pound;@formatMonetaryValue(item.calculation.vat)
+        </td>
       </tr>
-      }
-      </tbody>
     }
+    <tr class="govuk-table__row govuk-table__row--total">
+        <th class="govuk-table__header">@messages("label.total")</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">&pound;@formatMonetaryValue(calculatorResponseDto.calculation.customs)</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">&pound;@formatMonetaryValue(calculatorResponseDto.calculation.excise)</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">&pound;@formatMonetaryValue(calculatorResponseDto.calculation.vat)</td>
+    </tr>
+    </tbody>
+
 
   </table>
 </div>

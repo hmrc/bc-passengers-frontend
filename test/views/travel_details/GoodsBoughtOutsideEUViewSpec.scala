@@ -51,7 +51,7 @@ class GoodsBoughtOutsideEUViewSpec extends BaseViewSpec {
 
   "GoodsBoughtOutsideEUView" when
     renderViewTest(
-      title = "Goods brought into Northern Ireland - Check tax on goods you bring into the UK - GOV.UK",
-      heading = "Goods brought into Northern Ireland"
+      title = "Bringing goods into Northern Ireland - Check tax on goods you bring into the UK - GOV.UK",
+      heading = "Bringing goods into Northern Ireland"
     )
 }

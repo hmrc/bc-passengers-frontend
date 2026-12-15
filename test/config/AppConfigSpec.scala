@@ -17,20 +17,13 @@
 package config
 
 import org.scalatest.matchers.should.Matchers
-import util.{BaseSpec, VapingProductsFeature}
+import util.BaseSpec
 
-class AppConfigSpec extends BaseSpec with Matchers with VapingProductsFeature {
+class AppConfigSpec extends BaseSpec with Matchers {
 
   val appConfig: AppConfig = injected[AppConfig]
 
   "AppConfig" should {
-    "read isVapingJourneyEnabled as true when toggle.isVapingJourneyEnabled is true" in {
-      appConfigVpToggleOn.isVapingJourneyEnabled shouldBe true
-    }
-
-    "read isVapingJourneyEnabled as false when toggle.isVapingJourneyEnabled is false" in {
-      appConfigVpToggleOff.isVapingJourneyEnabled shouldBe false
-    }
 
     "return the correct declareGoodsUrl" in {
       appConfig.declareGoodsUrl shouldBe "https://www.gov.uk/duty-free-goods/declare-tax-or-duty-on-goods"

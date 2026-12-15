@@ -2,14 +2,14 @@ import sbt.*
 
 object AppDependencies {
 
-  private val hmrcMongoVersion     = "2.14.0"
-  private val bootstrapPlayVersion = "10.9.0"
+  private val hmrcMongoVersion     = "2.15.0"
+  private val bootstrapPlayVersion = "10.10.0"
 
   private val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc.mongo"            %% "hmrc-mongo-play-30"         % hmrcMongoVersion,
-    "uk.gov.hmrc"                  %% "play-frontend-hmrc-play-30" % "13.17.0",
+    "uk.gov.hmrc"                  %% "play-frontend-hmrc-play-30" % "13.19.0",
     "uk.gov.hmrc"                  %% "bootstrap-frontend-play-30" % bootstrapPlayVersion,
-    "com.fasterxml.jackson.module" %% "jackson-module-scala"       % "2.22.1"
+    "com.fasterxml.jackson.module" %% "jackson-module-scala"       % "2.23.0"
   )
 
   private val test: Seq[ModuleID] = Seq(

@@ -39,7 +39,6 @@ class OtherGoodsInputNIController @Inject() (
   val countriesService: CountriesService,
   val currencyService: CurrencyService,
   val calculatorService: CalculatorService,
-  otherGoodsNICalculationService: OtherGoodsNICalculationService,
   val backLinkModel: BackLinkModel,
   dashboardAction: DashboardAction,
   val errorTemplate: views.html.errorTemplate,

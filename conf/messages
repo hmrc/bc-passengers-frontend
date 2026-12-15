@@ -1880,6 +1880,7 @@ limitExceeded.max.limit.chewing-tobacco = 1000g of pipe or chewing tobacco
 limitExceeded.max.limit.rolling-tobacco = 1000g of rolling tobacco
 limitExceeded.max.limit.group.chewing-tobacco = 1000g of loose tobacco
 limitExceeded.max.limit.group.rolling-tobacco = 1000g of loose tobacco
+limitExceeded.max.limit.group.vape = 1000 millilitres of vaping products
 
 limitExceeded.max.limit.vape = 1000 millilitres of vaping products
 limitExceeded.max.limit.vaping-products-liquid = {0} millilitres of vaping liquid in yours vaping products

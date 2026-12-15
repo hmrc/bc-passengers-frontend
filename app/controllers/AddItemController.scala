@@ -49,7 +49,7 @@ class AddItemController @Inject() (
     val form                                  = itemBeingReplaced.flatMap(_.path.components.headOption).fold(GoodsTypeDto.form) { category =>
       val goodsType =
         if (
-          category == "other-goods" && appConfig.isVapingJourneyEnabled && context.getJourneyData.arrivingNICheck
+          category == "other-goods" && context.getJourneyData.arrivingNICheck
             .contains(true)
         )
           "other-ni-goods"
