@@ -593,14 +593,16 @@ object YourJourneyDetailsDto extends Validators {
           }
       )
 
-  private def placeOfArrivalConstraint: Constraint[PlaceOfArrival] = Constraint { model =>
+  private def placeOfArrivalConstraint(arrivingNI: Boolean): Constraint[PlaceOfArrival] = Constraint { model =>
+    val requiredErrorKey =
+      if (arrivingNI) "error.required.place_of_arrival_ni" else "error.required.place_of_arrival"
     (model.selectPlaceOfArrival, model.enterPlaceOfArrival) match {
-      case (x, y) if x.isEmpty && y.isEmpty => Invalid("error.required.place_of_arrival", "selectPlaceOfArrival")
+      case (x, y) if x.isEmpty && y.isEmpty => Invalid(requiredErrorKey, "selectPlaceOfArrival")
       case _                                => Valid
     }
   }
 
-  def form(declarationTime: LocalDateTime): Form[YourJourneyDetailsDto] = Form(
+  def form(declarationTime: LocalDateTime, arrivingNI: Boolean = false): Form[YourJourneyDetailsDto] = Form(
     mapping(
       "placeOfArrival"    -> mapping(
         "selectPlaceOfArrival" -> optional(text.verifying(maxLengthContraint(40, "place_of_arrival"))),
@@ -611,7 +613,7 @@ object YourJourneyDetailsDto extends Validators {
         )
       )(PlaceOfArrival.apply)(o => Some(Tuple.fromProductTyped(o)))
         .verifying()
-        .verifying(placeOfArrivalConstraint),
+        .verifying(placeOfArrivalConstraint(arrivingNI)),
       "dateTimeOfArrival" -> mapping(
         "dateOfArrival" -> mandatoryDate,
         "timeOfArrival" -> mandatoryTime
