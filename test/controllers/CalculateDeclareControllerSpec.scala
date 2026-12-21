@@ -1275,6 +1275,44 @@ class CalculateDeclareControllerSpec extends BaseSpec {
 
       doc.getElementsByTag("h1").text() shouldBe "What are your journey details?"
     }
+
+    "Display the user-information-journey page pre-populated with the stored arrival details" in new LocalSetup {
+      override lazy val cachedJourneyData: Future[Option[JourneyData]]         = Future.successful(
+        Some(
+          JourneyData(
+            euCountryCheck = Some("nonEuOnly"),
+            isVatResClaimed = None,
+            isBringingDutyFree = None,
+            bringingOverAllowance = Some(true),
+            ageOver17 = Some(true),
+            privateCraft = Some(false),
+            preUserInformation = Option(getPreUser(ui)),
+            calculatorResponse = Some(crWithinLimitLow)
+          )
+        )
+      )
+      override lazy val payApiResponse: PayApiServiceResponse                  = PayApiServiceFailureResponse
+      override lazy val declarationServiceResponse: DeclarationServiceResponse =
+        DeclarationServiceSuccessResponse(ChargeReference("XJPR5768524625"))
+
+      val response: Future[Result] =
+        route(
+          app,
+          enhancedFakeRequest("GET", "/check-tax-on-goods-you-bring-into-the-uk/user-information-journey")
+        ).get
+
+      val content: String = contentAsString(response)
+      val doc: Document   = Jsoup.parse(content)
+
+      status(response)                                                           shouldBe OK
+      doc.getElementsByTag("h1").text()                                          shouldBe "What are your journey details?"
+      doc.getElementById("dateTimeOfArrival.dateOfArrival.day").attr("value")    shouldBe "12"
+      doc.getElementById("dateTimeOfArrival.dateOfArrival.month").attr("value")  shouldBe "11"
+      doc.getElementById("dateTimeOfArrival.dateOfArrival.year").attr("value")   shouldBe "2018"
+      doc.getElementById("dateTimeOfArrival.timeOfArrival.hour").attr("value")   shouldBe "12"
+      doc.getElementById("dateTimeOfArrival.timeOfArrival.minute").attr("value") shouldBe "20"
+    }
+
     "Redirect to initial page" in new LocalSetup {
       when(
         app.injector.instanceOf[Cache].removeFrontendCache(any())

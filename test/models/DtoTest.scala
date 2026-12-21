@@ -383,6 +383,26 @@ class DtoTest extends BaseSpec {
       form.error("placeOfArrival").get.message shouldBe "error.required.place_of_arrival"
     }
 
+    "return the Northern Ireland validation error if placeOfArrival is empty and the user is arriving in NI" in {
+      val formData = Map(
+        "placeOfArrival.selectPlaceOfArrival"    -> "",
+        "placeOfArrival.enterPlaceOfArrival"     -> "",
+        "dateTimeOfArrival.dateOfArrival.day"    -> "23",
+        "dateTimeOfArrival.dateOfArrival.month"  -> "11",
+        "dateTimeOfArrival.dateOfArrival.year"   -> "2018",
+        "dateTimeOfArrival.timeOfArrival.hour"   -> "21",
+        "dateTimeOfArrival.timeOfArrival.minute" -> "15"
+      )
+
+      val declarationTime = LocalDateTime.parse("2018-11-23T12:20:00.000")
+
+      val form = YourJourneyDetailsDto.form(declarationTime, arrivingNI = true).bind(formData)
+
+      form.hasErrors                           shouldBe true
+      form.errors.size                         shouldBe 1
+      form.error("placeOfArrival").get.message shouldBe "error.required.place_of_arrival_ni"
+    }
+
     "return validation errors if the dateOfArrival is not a valid date" in {
       val formData = Map(
         "placeOfArrival.selectPlaceOfArrival"    -> "LHR",
